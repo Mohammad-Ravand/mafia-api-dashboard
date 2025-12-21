@@ -5,6 +5,7 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite",
+    "pint":"./vendor/bin/pint",
     "prepare": "husky"
   },
   "devDependencies": {
