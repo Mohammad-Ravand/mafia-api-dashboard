@@ -53,10 +53,10 @@
                                 @endif
 
                                 <div class="group material-input">
-                                    <input type="email" name="email" required value="{{ old('email') }}">
+                                    <input type="text" name="mobile" required value="{{ old('mobile') }}">
                                     <span class="highlight"></span>
                                     <span class="bar"></span>
-                                    <label>ایمیل</label>
+                                    <label>موبایل</label>
                                 </div>
                                 <div class="group material-input">
                                     <input type="password" name="password" required>

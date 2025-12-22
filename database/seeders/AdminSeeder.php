@@ -15,7 +15,7 @@ class AdminSeeder extends Seeder
         Admin::create([
             'first_name' => 'Admin',
             'last_name' => 'User',
-            'email' => 'admin@gmail.com',
+            'mobile' => 'admin@gmail.com',
             'password' => 'password',
             'is_active' => true,
         ]);
