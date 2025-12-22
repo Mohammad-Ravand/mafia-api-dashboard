@@ -149,8 +149,15 @@
                                         پرسش و پاسخ
                                     </a>
                                 </li>
-                                <li><a rel="nofollow" href="pages-login.html" class="dropdown-item logout text-center"><i
-                                            class="ti-power-off"></i></a></li>
+                                <li>
+                                    <form method="POST" action="{{ route('logout') }}" id="logout-form" style="display: inline;">
+                                        @csrf
+                                        <a rel="nofollow" href="#" class="dropdown-item logout text-center"
+                                           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                            <i class="ti-power-off"></i>
+                                        </a>
+                                    </form>
+                                </li>
                             </ul>
                         </li>
                         <!-- End User -->
