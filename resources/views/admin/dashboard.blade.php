@@ -12,7 +12,7 @@
     <div class="page">
         <!-- Begin Header -->
         <header class="header">
-            <x-admin.navigation />
+            <x-admin.head-navigation />
         </header>
         <!-- End Header -->
         <!-- Begin Page Content -->
