@@ -17,6 +17,8 @@ class DatabaseSeeder extends Seeder
         // create admin
         $this->call([
             AdminSeeder::class,
+            RoleSeeder::class,
+            ScenarioSeeder::class,
         ]);
     }
 }
