@@ -13,11 +13,12 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         Admin::create([
-            'first_name' => 'Admin',
-            'last_name' => 'User',
+            'firstname' => 'Admin',
+            'lastname' => 'User',
             'mobile' => 'admin@gmail.com',
             'password' => 'password',
-            'is_active' => true,
+            'active' => true,
+            'image' => 'https://via.placeholder.com/640x480.png?text=Admin+User'
         ]);
     }
 }

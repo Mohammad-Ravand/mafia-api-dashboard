@@ -10,11 +10,11 @@ return new class extends Migration
     {
         Schema::create('admins', function (Blueprint $table) {
             $table->id();
-            $table->string('first_name');
-            $table->string('last_name')->nullable();
-            $table->string('mobile')->unique();
+            $table->string('firstname');
+            $table->string('lastname')->nullable();
+            $table->string('mobile');
             $table->string('password');
-            $table->boolean('is_active')->default(true);
+            $table->boolean('active')->default(true);
             $table->string('image')->nullable();
             $table->rememberToken();
             $table->timestamps();

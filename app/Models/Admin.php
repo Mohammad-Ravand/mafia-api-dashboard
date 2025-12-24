@@ -11,11 +11,12 @@ class Admin extends Authenticatable
     use HasFactory, Notifiable;
 
     protected $fillable = [
-        'first_name',
-        'last_name',
+        'firstname',
+        'lastname',
         'mobile',
         'password',
-        'is_active',
+        'active',
+        'image',
     ];
 
     protected $hidden = [
@@ -24,7 +25,7 @@ class Admin extends Authenticatable
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
+        'active' => 'boolean',
         'password' => 'hashed',
     ];
 }
