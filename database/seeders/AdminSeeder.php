@@ -18,7 +18,7 @@ class AdminSeeder extends Seeder
             'mobile' => 'admin@gmail.com',
             'password' => 'password',
             'active' => true,
-            'image' => 'https://via.placeholder.com/640x480.png?text=Admin+User'
+            'image' => 'https://via.placeholder.com/640x480.png?text=Admin+User',
         ]);
     }
 }
