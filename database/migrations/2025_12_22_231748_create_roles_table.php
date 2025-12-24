@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('roles', function (Blueprint $table) {
             $table->id();
             $table->string('name', 60);
-            $table->tinyInteger('type');
+            $table->tinyInteger('type')->comment('1=>citizen,2=>mafia');
             $table->boolean('active')->default(true);
             $table->timestamps();
         });
