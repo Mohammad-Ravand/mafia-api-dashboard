@@ -12,10 +12,10 @@ Author: Mt.rezaei
         <meta name="description" content="SeenBoard is a Web App and Admin Dashboard Template built with Bootstrap 4">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-        @include('partials.admin.head')
+        @include('admin.partials.admin.head')
     </head>
     <body id="page-top">
         @yield('content')
-        @include('partials.admin.script')
+        @include('admin.partials.admin.script')
     </body>
 </html>
