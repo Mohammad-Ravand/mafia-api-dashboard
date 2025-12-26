@@ -57,6 +57,12 @@
                             </table>
                         </div>
                     </div>
+                    <!-- Pagination Footer -->
+                    @if($scenarios->hasPages())
+                        <div class="widget-footer text-center">
+                            {{ $scenarios->links() }}
+                        </div>
+                    @endif
                 </div>
                 <!-- End Hover -->
             </div>

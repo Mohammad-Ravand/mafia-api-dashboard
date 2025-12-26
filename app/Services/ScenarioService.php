@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Scenario;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 class ScenarioService
@@ -31,12 +32,17 @@ class ScenarioService
     /**
      * Get all scenarios.
      */
-    public function getAllScenarios(bool $activeOnly = false): Collection
+    public function getAllScenarios(bool $activeOnly = false, ?int $perPage = null): Collection|LengthAwarePaginator
     {
         $query = Scenario::with('roles');
 
         if ($activeOnly) {
             $query->where('active', true);
+        }
+
+        // Return paginated results if perPage is specified, otherwise return all
+        if ($perPage !== null) {
+            return $query->paginate($perPage);
         }
 
         return $query->get();

@@ -25,7 +25,7 @@ class ScenarioController extends Controller
      */
     public function index(): View|JsonResponse
     {
-        $scenarios = $this->scenarioService->getAllScenarios();
+        $scenarios = $this->scenarioService->getAllScenarios(perPage: 10);
 
         if (request()->expectsJson()) {
             return response()->json([
