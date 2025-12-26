@@ -24,17 +24,14 @@ class UpdateScenarioRequest extends FormRequest
     {
         $scenarioId = $this->route('scenario')->id;
 
-        return $this->all();
-
         return [
             'name' => [
-                'sometimes',
                 'required',
                 'string',
                 'max:80',
                 Rule::unique('scenarios', 'name')->ignore($scenarioId),
             ],
-            'is_active' => ['sometimes', 'boolean'],
+            'active' => ['sometimes', 'boolean'],
             'role_ids' => ['sometimes', 'array'],
             'role_ids.*' => ['exists:roles,id'],
         ];

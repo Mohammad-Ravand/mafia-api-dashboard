@@ -8,7 +8,7 @@
 
         <title>{{ config('app.name', 'Laravel') }} - Login</title>
 
-        @include('partials.auth.head')
+        @include('auth.partials.head')
         <!-- Styles / Scripts -->
         @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
             @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -19,6 +19,6 @@
         @yield('content')
 
 
-        @include('partials.auth.script')
+        @include('auth.partials.script')
     </body>
 </html>

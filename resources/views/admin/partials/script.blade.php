@@ -5,12 +5,7 @@
 <!-- End Vendor Js -->
 <!-- Begin Page Vendor Js -->
 <script src="/assets/vendors/js/nicescroll/nicescroll.min.js"></script>
-<script src="/assets/vendors/js/chart/chart.min.js"></script>
 <script src="/assets/vendors/js/progress/circle-progress.min.js"></script>
-<script src="/assets/vendors/js/calendar/moment.min.js"></script>
-<script src="/assets/vendors/js/calendar/fullcalendar.min.js"></script>
-<script src="/assets/vendors/js/calendar/locale/fa.js"></script>
-<script src="/assets/vendors/js/owl-carousel/owl.carousel.min.js"></script>
 <script src="/assets/vendors/js/app/app.js"></script>
 <!-- End Page Vendor Js -->
 <!-- Begin Page Snippets -->

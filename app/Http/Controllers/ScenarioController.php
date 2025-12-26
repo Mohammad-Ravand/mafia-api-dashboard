@@ -42,7 +42,7 @@ class ScenarioController extends Controller
      */
     public function create(): View
     {
-        $roles = RoleModel::where('is_active', true)->get();
+        $roles = RoleModel::where('active', true)->get();
 
         return view('admin.scenarios.create', compact('roles'));
     }
@@ -105,7 +105,7 @@ class ScenarioController extends Controller
     public function edit(Scenario $scenario): View
     {
         $scenario->load('roles');
-        $roles = RoleModel::where('is_active', true)->get();
+        $roles = RoleModel::where('active', true)->get();
 
         return view('admin.scenarios.edit', compact('scenario', 'roles'));
     }

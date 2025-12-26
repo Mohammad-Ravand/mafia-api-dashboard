@@ -1,13 +1,8 @@
-@extends('layouts.auth')
+@extends('auth.layouts.auth')
 
 @section('content')
     <!-- Begin Preloader -->
-    <div id="preloader">
-        <div class="canvas">
-            <img src="/assets/img/logo.png" alt="logo" class="loader-logo">
-            <div class="spinner"></div>
-        </div>
-    </div>
+    <x-ui.preloader />
     <!-- End Preloader -->
     <!-- Begin Container -->
     <div class="container-fluid no-padding h-100">
