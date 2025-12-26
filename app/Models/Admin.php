@@ -17,6 +17,7 @@ class Admin extends Authenticatable
         'password',
         'active',
         'image',
+        'is_superadmin',
     ];
 
     protected $hidden = [
@@ -26,6 +27,15 @@ class Admin extends Authenticatable
 
     protected $casts = [
         'active' => 'boolean',
+        'is_superadmin' => 'boolean',
         'password' => 'hashed',
     ];
+
+    /**
+     * Check if the admin is a superadmin.
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->is_superadmin === true;
+    }
 }
