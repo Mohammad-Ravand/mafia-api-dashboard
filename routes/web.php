@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ScenarioController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,3 +15,4 @@ Route::get('/dashboard', function () {
 require __DIR__.'/auth.php';
 
 Route::resource('scenarios', ScenarioController::class)->middleware('auth')->names('scenarios');
+Route::resource('roles', RoleController::class)->middleware('auth')->names('roles');
