@@ -12,7 +12,7 @@ enum RoleType: int
      */
     public function label(): string
     {
-        return match($this) {
+        return match ($this) {
             self::CITIZEN => 'شهروند',
             self::MAFIA => 'مافیا',
         };
@@ -23,7 +23,7 @@ enum RoleType: int
      */
     public function englishLabel(): string
     {
-        return match($this) {
+        return match ($this) {
             self::CITIZEN => 'Citizen',
             self::MAFIA => 'Mafia',
         };
@@ -50,7 +50,7 @@ enum RoleType: int
     public static function options(): array
     {
         return array_map(
-            fn(self $type) => [
+            fn (self $type) => [
                 'value' => $type->value,
                 'label' => $type->label(),
                 'english_label' => $type->englishLabel(),
