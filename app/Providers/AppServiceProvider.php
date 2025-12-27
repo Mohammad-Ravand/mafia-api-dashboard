@@ -16,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Register DateService as singleton
         $this->app->singleton(DateService::class, function ($app) {
-            return new DateService();
+            return new DateService;
         });
     }
 
