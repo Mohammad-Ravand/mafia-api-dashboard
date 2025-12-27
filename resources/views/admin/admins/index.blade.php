@@ -53,6 +53,7 @@
                                 <thead>
                                     <tr>
                                         <th>ایدی</th>
+                                        <th>تصویر</th>
                                         <th>نام</th>
                                         <th>نام خانوادگی</th>
                                         <th>موبایل/ایمیل</th>
@@ -64,6 +65,17 @@
                                     @forelse ($admins as $admin)
                                         <tr>
                                             <td><span class="text-primary">{{ $admin->id }}</span></td>
+                                            <td>
+                                                @if($admin->image)
+                                                    <img src="{{ asset('storage/' . $admin->image) }}"
+                                                         alt="{{ $admin->firstname }}"
+                                                         style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #e0e0e0;">
+                                                @else
+                                                    <div style="width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 18px;">
+                                                        {{ substr($admin->firstname, 0, 1) }}
+                                                    </div>
+                                                @endif
+                                            </td>
                                             <td>{{ $admin->firstname }}</td>
                                             <td>{{ $admin->lastname ?? '-' }}</td>
                                             <td>{{ $admin->mobile }}</td>
@@ -83,7 +95,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="6" class="text-center">هیچ ادمینی یافت نشد.</td>
+                                            <td colspan="7" class="text-center">هیچ ادمینی یافت نشد.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

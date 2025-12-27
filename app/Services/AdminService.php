@@ -5,7 +5,9 @@ namespace App\Services;
 use App\Models\Admin;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class AdminService
 {
@@ -42,6 +44,11 @@ class AdminService
             $data['password'] = Hash::make($data['password']);
         }
 
+        // Handle image upload
+        if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
+            $data['image'] = $this->uploadImage($data['image']);
+        }
+
         return Admin::create($data);
     }
 
@@ -60,6 +67,18 @@ class AdminService
             unset($data['password']);
         }
 
+        // Handle image upload
+        if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
+            // Delete old image if exists
+            if ($admin->image) {
+                $this->deleteImage($admin->image);
+            }
+            $data['image'] = $this->uploadImage($data['image']);
+        } else {
+            // Remove image from update data if not uploading new one
+            unset($data['image']);
+        }
+
         $admin->update($data);
 
         return $admin->fresh();
@@ -73,6 +92,11 @@ class AdminService
         // Prevent deletion of superadmin
         if ($admin->is_superadmin) {
             throw new \Exception('Cannot delete superadmin.');
+        }
+
+        // Delete admin image if exists
+        if ($admin->image) {
+            $this->deleteImage($admin->image);
         }
 
         return $admin->delete();
@@ -91,5 +115,26 @@ class AdminService
         $admin->update(['active' => ! $admin->active]);
 
         return $admin->fresh();
+    }
+
+    /**
+     * Upload admin profile image.
+     */
+    private function uploadImage(UploadedFile $file): string
+    {
+        $filename = time().'_'.uniqid().'.'.$file->getClientOriginalExtension();
+        $path = $file->storeAs('admins/profiles', $filename, 'public');
+
+        return $path;
+    }
+
+    /**
+     * Delete admin profile image.
+     */
+    private function deleteImage(string $path): void
+    {
+        if (Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

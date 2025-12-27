@@ -30,7 +30,7 @@ class StoreAdminRequest extends FormRequest
             'mobile' => ['required', 'string', 'max:255', 'unique:admins,mobile'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'active' => ['sometimes', 'boolean'],
-            'image' => ['nullable', 'string', 'max:500'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
         ];
     }
 
@@ -49,6 +49,9 @@ class StoreAdminRequest extends FormRequest
             'password.required' => 'The password is required.',
             'password.min' => 'The password must be at least 8 characters.',
             'password.confirmed' => 'The password confirmation does not match.',
+            'image.image' => 'The file must be an image.',
+            'image.mimes' => 'The image must be a file of type: jpeg, png, jpg, gif.',
+            'image.max' => 'The image must not be greater than 2MB.',
         ];
     }
 

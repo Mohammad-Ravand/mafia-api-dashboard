@@ -47,7 +47,7 @@
                     </div>
                     <div class="widget-body">
                         <form class="needs-validation" method="POST"
-                            action="{{ route('admins.update', $admin->id) }}" novalidate>
+                            action="{{ route('admins.update', $admin->id) }}" enctype="multipart/form-data" novalidate>
                             @csrf
                             @method('PUT')
 
@@ -103,10 +103,15 @@
                             </div>
 
                             <div class="form-group row d-flex align-items-start mb-5">
-                                <label class="col-lg-3 form-control-label d-flex">آدرس تصویر</label>
+                                <label class="col-lg-3 form-control-label d-flex">تصویر پروفایل</label>
                                 <div class="col-lg-5">
-                                    <input type="text" name="image" value="{{ old('image', $admin->image) }}"
-                                        class="form-control" placeholder="آدرس URL تصویر را وارد کنید">
+                                    @if($admin->image)
+                                        <div class="mb-3">
+                                            <img src="{{ asset('storage/' . $admin->image) }}" alt="Current Image" style="max-width: 200px; max-height: 200px; border-radius: 8px;">
+                                        </div>
+                                    @endif
+                                    <input type="file" name="image" class="form-control" accept="image/jpeg,image/png,image/jpg,image/gif">
+                                    <small class="form-text text-muted">فرمت‌های مجاز: JPG, JPEG, PNG, GIF - حداکثر حجم: 2MB</small>
                                     @error('image')
                                         <div class="invalid-feedback d-block">{{ $message }}</div>
                                     @enderror

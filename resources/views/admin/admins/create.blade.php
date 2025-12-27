@@ -37,7 +37,7 @@
                             <h4>ایجاد ادمین جدید</h4>
                         </div>
                         <div class="widget-body">
-                            <form class="needs-validation" method="POST" action="{{ route('admins.store') }}" novalidate>
+                            <form class="needs-validation" method="POST" action="{{ route('admins.store') }}" enctype="multipart/form-data" novalidate>
                                 @csrf
 
                                 <div class="form-group row mb-5">
@@ -88,9 +88,10 @@
                                 </div>
 
                                 <div class="form-group row mb-5">
-                                    <label class="col-lg-3 form-control-label">آدرس تصویر</label>
+                                    <label class="col-lg-3 form-control-label">تصویر پروفایل</label>
                                     <div class="col-lg-5">
-                                        <input type="text" name="image" value="{{ old('image') }}" class="form-control" placeholder="آدرس URL تصویر را وارد کنید">
+                                        <input type="file" name="image" class="form-control" accept="image/jpeg,image/png,image/jpg,image/gif">
+                                        <small class="form-text text-muted">فرمت‌های مجاز: JPG, JPEG, PNG, GIF - حداکثر حجم: 2MB</small>
                                         @error('image')
                                             <div class="invalid-feedback d-block">{{ $message }}</div>
                                         @enderror
