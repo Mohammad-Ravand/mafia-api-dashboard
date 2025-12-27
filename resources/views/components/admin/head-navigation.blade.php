@@ -30,122 +30,15 @@
         <!-- End Logo -->
         <!-- Begin Navbar Menu -->
         <ul class="nav-menu list-unstyled d-flex flex-md-row align-items-md-center pull-right">
-            <!-- Search -->
-            <li class="nav-item d-flex align-items-center"><a id="search" href="#"><i
-                        class="la la-search"></i></a></li>
-            <!-- End Search -->
-            <!-- Begin Notifications -->
-            <li class="nav-item dropdown"><a id="notifications" rel="nofollow" data-target="#" href="#"
-                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link"><i
-                        class="la la-bell animated infinite swing"></i><span class="badge-pulse"></span></a>
-                <ul aria-labelledby="notifications" class="dropdown-menu notification">
-                    <li>
-                        <div class="notifications-header">
-                            <div class="title">اعلان ها (4)</div>
-                            <div class="notifications-overlay"></div>
-                            <img src="/assets/img/notifications/01.jpg" alt="..." class="img-fluid">
-                        </div>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <div class="message-icon">
-                                <i class="la la-user"></i>
-                            </div>
-                            <div class="message-body">
-                                <div class="message-body-heading">
-                                    ثبت نام کاربر جدید
-                                </div>
-                                <span class="date">2 ساعت قبل</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <div class="message-icon">
-                                <i class="la la-calendar-check-o"></i>
-                            </div>
-                            <div class="message-body">
-                                <div class="message-body-heading">
-                                    رویداد جدید
-                                </div>
-                                <span class="date">7 ساعت قبل</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <div class="message-icon">
-                                <i class="la la-history"></i>
-                            </div>
-                            <div class="message-body">
-                                <div class="message-body-heading">
-                                    سرور دوباره راه اندازی شد
-                                </div>
-                                <span class="date">7 ساعت قبل</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <div class="message-icon">
-                                <i class="la la-twitter"></i>
-                            </div>
-                            <div class="message-body">
-                                <div class="message-body-heading">
-                                    شما 3 فالوور جدید دارید
-                                </div>
-                                <span class="date">10 ساعت قبل</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a rel="nofollow" href="#" class="dropdown-item all-notifications text-center">مشاهده همه
-                            اعلانها</a>
-                    </li>
-                </ul>
-            </li>
-            <!-- End Notifications -->
+
             <!-- User -->
-            <li class="nav-item dropdown"><a id="user" rel="nofollow" data-target="#" href="#"
-                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link"><img
-                        src="/assets/img/avatar/avatar-01.jpg" alt="..." class="avatar rounded-circle"></a>
-                <ul aria-labelledby="user" class="user-size dropdown-menu">
-                    <li class="welcome">
-                        <a href="#" class="edit-profil"><i class="la la-gear"></i></a>
-                        <img src="/assets/img/avatar/avatar-01.jpg" alt="..." class="rounded-circle">
-                    </li>
-                    <li>
-                        <a href="pages-profile.html" class="dropdown-item">
-                            پروفایل
-                        </a>
-                    </li>
-                    <li>
-                        <a href="app-mail.html" class="dropdown-item">
-                            پیامها
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" class="dropdown-item no-padding-bottom">
-                            تنظیمات
-                        </a>
-                    </li>
-                    <li class="separator"></li>
-                    <li>
-                        <a href="pages-faq.html" class="dropdown-item no-padding-top">
-                            پرسش و پاسخ
-                        </a>
-                    </li>
-                    <li>
-                        <form method="POST" action="{{ route('logout') }}" id="logout-form"
-                            style="display: inline;">
-                            @csrf
-                            <a rel="nofollow" href="#" class="dropdown-item logout text-center"
-                                onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                <i class="ti-power-off"></i>
-                            </a>
-                        </form>
-                    </li>
-                </ul>
+            <li class="nav-item d-flex align-items-center">
+                <span class="navbar-text ml-3">{{ $currentDate }}</span>
+
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="ml-3 mb-0">
+                    @csrf
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">خروج</button>
+                </form>
             </li>
             <!-- End User -->
 
