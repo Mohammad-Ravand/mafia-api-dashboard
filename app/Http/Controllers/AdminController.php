@@ -26,13 +26,6 @@ class AdminController extends Controller
     {
         $admins = $this->adminService->getAllAdmins(perPage: 15);
 
-        if (request()->expectsJson()) {
-            return response()->json([
-                'success' => true,
-                'data' => $admins,
-            ]);
-        }
-
         return view('admin.admins.index', compact('admins'));
     }
 
@@ -52,25 +45,10 @@ class AdminController extends Controller
         try {
             $admin = $this->adminService->createAdmin($request->validated());
 
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Admin created successfully.',
-                    'data' => $admin,
-                ], 201);
-            }
-
             return redirect()
                 ->route('admins.index')
                 ->with('success', 'Admin created successfully.');
         } catch (\Exception $e) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Failed to create admin.',
-                    'error' => $e->getMessage(),
-                ], 500);
-            }
 
             return redirect()
                 ->back()
@@ -86,21 +64,8 @@ class AdminController extends Controller
     {
         // Prevent showing superadmin
         if ($admin->is_superadmin) {
-            if (request()->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Cannot view superadmin.',
-                ], 403);
-            }
 
             abort(403, 'Cannot view superadmin.');
-        }
-
-        if (request()->expectsJson()) {
-            return response()->json([
-                'success' => true,
-                'data' => $admin,
-            ]);
         }
 
         return view('admin.admins.show', compact('admin'));
@@ -126,12 +91,6 @@ class AdminController extends Controller
     {
         // Prevent updating superadmin
         if ($admin->is_superadmin) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Cannot update superadmin.',
-                ], 403);
-            }
 
             return redirect()
                 ->back()
@@ -141,25 +100,10 @@ class AdminController extends Controller
         try {
             $admin = $this->adminService->updateAdmin($admin, $request->validated());
 
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Admin updated successfully.',
-                    'data' => $admin,
-                ]);
-            }
-
             return redirect()
                 ->route('admins.index')
                 ->with('success', 'Admin updated successfully.');
         } catch (\Exception $e) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Failed to update admin.',
-                    'error' => $e->getMessage(),
-                ], 500);
-            }
 
             return redirect()
                 ->back()
@@ -176,24 +120,10 @@ class AdminController extends Controller
         try {
             $this->adminService->deleteAdmin($admin);
 
-            if (request()->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Admin deleted successfully.',
-                ]);
-            }
-
             return redirect()
                 ->route('admins.index')
                 ->with('success', 'Admin deleted successfully.');
         } catch (\Exception $e) {
-            if (request()->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Failed to delete admin.',
-                    'error' => $e->getMessage(),
-                ], 500);
-            }
 
             return redirect()
                 ->route('admins.index')
