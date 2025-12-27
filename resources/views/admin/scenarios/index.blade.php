@@ -45,7 +45,7 @@
                                             <td><span class="text-primary">{{ $scenario->id }}</span></td>
                                             <td>{{ $scenario->name }}</td>
                                             <td><span style="width:100px;"><span
-                                                        class="badge-text badge-text-small danger">{{ $scenario->is_active == 1 ? 'فعال' : 'غیرفعال' }}</span></span>
+                                                        class="badge-text badge-text-small {{ $scenario->active ? 'success' : 'danger' }}">{{ $scenario->active ? 'فعال' : 'غیرفعال' }}</span></span>
                                             </td>
                                             <td class="td-actions">
                                                 <a href="{{ route('scenarios.edit', $scenario->id) }}"><i class="la la-edit edit"></i></a>

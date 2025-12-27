@@ -27,13 +27,6 @@ class ScenarioController extends Controller
     {
         $scenarios = $this->scenarioService->getAllScenarios(perPage: 10);
 
-        if (request()->expectsJson()) {
-            return response()->json([
-                'success' => true,
-                'data' => $scenarios,
-            ]);
-        }
-
         return view('admin.scenarios.index', compact('scenarios'));
     }
 
@@ -55,25 +48,10 @@ class ScenarioController extends Controller
         try {
             $scenario = $this->scenarioService->createScenario($request->validated());
 
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Scenario created successfully.',
-                    'data' => $scenario,
-                ], 201);
-            }
-
             return redirect()
                 ->route('scenarios.index')
                 ->with('success', 'Scenario created successfully.');
         } catch (\Exception $e) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Failed to create scenario.',
-                    'error' => $e->getMessage(),
-                ], 500);
-            }
 
             return redirect()
                 ->back()
@@ -88,13 +66,6 @@ class ScenarioController extends Controller
     public function show(Scenario $scenario): View|JsonResponse
     {
         $scenario->load('roles');
-
-        if (request()->expectsJson()) {
-            return response()->json([
-                'success' => true,
-                'data' => $scenario,
-            ]);
-        }
 
         return view('admin.scenarios.show', compact('scenario'));
     }
@@ -118,25 +89,10 @@ class ScenarioController extends Controller
         try {
             $scenario = $this->scenarioService->updateScenario($scenario, $request->validated());
 
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Scenario updated successfully.',
-                    'data' => $scenario,
-                ]);
-            }
-
             return redirect()
                 ->route('scenarios.index')
                 ->with('success', 'Scenario updated successfully.');
         } catch (\Exception $e) {
-            if ($request->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Failed to update scenario.',
-                    'error' => $e->getMessage(),
-                ], 500);
-            }
 
             return redirect()
                 ->back()
@@ -153,24 +109,10 @@ class ScenarioController extends Controller
         try {
             $this->scenarioService->deleteScenario($scenario);
 
-            if (request()->expectsJson()) {
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Scenario deleted successfully.',
-                ]);
-            }
-
             return redirect()
                 ->route('scenarios.index')
                 ->with('success', 'Scenario deleted successfully.');
         } catch (\Exception $e) {
-            if (request()->expectsJson()) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Failed to delete scenario.',
-                    'error' => $e->getMessage(),
-                ], 500);
-            }
 
             return redirect()
                 ->back()
