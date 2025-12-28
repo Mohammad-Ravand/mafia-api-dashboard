@@ -40,6 +40,23 @@
                                 </div>
                             </div>
 
+                            <div class="form-group row d-flex align-items-start mb-5">
+                                <label class="col-lg-3 form-control-label d-flex">وضعیت</label>
+                                <div class="col-lg-5">
+                                    <div class="mb-3">
+                                        <div class="styled-radio">
+                                            <input type="radio" value="1" checked name="active" id="senario_radio_active">
+                                            <label for="senario_radio_active"> فعال</label>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="styled-radio">
+                                            <input type="radio" value="0" name="active" id="senario_radio_inactive">
+                                            <label for="senario_radio_inactive"> غیر فعال</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
                             <div class="form-group row mb-5">
                                 <label class="col-lg-3 form-control-label">انتخاب نقش</label>

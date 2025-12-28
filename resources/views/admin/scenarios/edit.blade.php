@@ -50,8 +50,7 @@
                             </div>
 
                             <div class="form-group row d-flex align-items-start mb-5">
-                                <label class="col-lg-4 form-control-label d-flex ">نام
-                                    سناریو</label>
+                                <label class="col-lg-4 form-control-label d-flex ">وضعیت</label>
                                 <div class="col-lg-5">
                                     <div class="mb-3">
                                         <div class="styled-radio">
